@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VarzeaFC - Jogadores e times da várzea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VarzeaFC inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36"><path d="M18 3.5 31 9v8.2c0 8-5.5 12.9-13 15.3C10.5 30.1 5 25.2 5 17.2V9l13-5.5Z"/><path d="m11.5 20.2 4.2-4.1 3.1 3.1 6-6.1"/></svg>
+      </span>
+      <span>VarzeaFC</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="active" href="#">Inicio</a>
+      <a href="#jogadores">Jogadores</a>
+      <a href="#clubes" id="teamsNav">Times</a>
+      <a href="#mensagens" id="messagesNav">Mensagens</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Notificações">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        <span class="notification-dot"></span>
+      </button>
+      <button class="register-button" id="openRegister">Cadastrar</button>
+      <button class="role-button" id="openRole">Entrar como jogador</button>
+      <button class="profile-button" id="openAccount" aria-label="Abrir perfil">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=96&q=80" alt="Foto do perfil">
+      </button>
+      <button class="menu-button" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A rede da várzea</span>
+        <h1>Seu talento merece um <span>time.</span></h1>
+        <p>Crie seu perfil, mostre suas habilidades e encontre times da sua região para jogar a próxima partida.</p>
+      </div>
+      <button class="primary-button" id="openSearch">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        Encontrar jogadores
+      </button>
+    </section>
+
+    <section class="stats" aria-label="Estatísticas da plataforma">
+      <article>
+        <span class="stat-icon green">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <div><strong>284</strong><small>Jogadores na sua região</small></div>
+      </article>
+      <article>
+        <span class="stat-icon orange">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h2M9 13h2M9 17h2M13 9h2M13 13h2M13 17h2"/></svg>
+        </span>
+        <div><strong>48</strong><small>Times cadastrados</small></div>
+      </article>
+      <article>
+        <span class="stat-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/><path d="M12 8v4l3 2"/></svg>
+        </span>
+        <div><strong>73</strong><small>Jogadores contratados</small></div>
+      </article>
+    </section>
+
+    <section class="content-grid" id="jogadores">
+      <div class="main-column">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Descoberta</span>
+            <h2>Jogadores em destaque</h2>
+          </div>
+          <button class="text-button">Ver todos <span>→</span></button>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="Todos">Todos</button>
+          <button class="filter" data-filter="Atacante">Atacantes</button>
+          <button class="filter" data-filter="Meio-campista">Meio-campistas</button>
+          <button class="filter" data-filter="Zagueiro">Zagueiros</button>
+          <button class="filter" data-filter="Goleiro">Goleiros</button>
+        </div>
+
+        <div class="player-list" id="playerList"></div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="activity-card">
+          <div class="card-heading">
+            <h3>Atividade recente</h3>
+            <button aria-label="Mais opções">•••</button>
+          </div>
+          <div class="activity-list">
+            <article>
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&q=80" alt="">
+              <div><p><strong>Lucas Silva</strong> recebeu uma proposta</p><span>Há 12 minutos</span></div>
+            </article>
+            <article>
+              <span class="club-logo red">RB</span>
+              <div><p><strong>União do Bairro</strong> procura um atacante</p><span>Há 38 minutos</span></div>
+            </article>
+            <article>
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&q=80" alt="">
+              <div><p><strong>Mateus Rocha</strong> entrou em contato</p><span>Há 1 hora</span></div>
+            </article>
+          </div>
+          <button class="full-link">Ver toda atividade</button>
+        </section>
+
+        <section class="club-card" id="clubes">
+          <div class="club-cover"></div>
+          <div class="club-body">
+            <span class="club-logo large orange-club">SC</span>
+            <h3>União do Bairro FC</h3>
+            <p>Zona Sul, São Paulo</p>
+            <div class="club-details">
+              <div><strong>28</strong><span>Atletas</span></div>
+              <div><strong>12</strong><span>Interesses</span></div>
+            </div>
+            <button class="outline-button">Ver time</button>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="registerModal" hidden>
+    <section class="search-modal register-modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+      <button class="modal-close" id="closeRegister" aria-label="Fechar">×</button>
+      <span class="section-kicker">Entrar na VarzeaFC</span>
+      <h2 id="registerTitle">Como você quer participar?</h2>
+      <div class="role-options" id="roleOptions">
+        <button class="role-card active" type="button" data-role="Jogador">
+          <span class="role-icon">⚽</span>
+          <strong>Sou jogador</strong>
+          <small>Crie seu perfil e receba convites</small>
+        </button>
+        <button class="role-card" type="button" data-role="Dono de time">
+          <span class="role-icon">🏆</span>
+          <strong>Sou dono de time</strong>
+          <small>Cadastre seu time e encontre atletas</small>
+        </button>
+      </div>
+      <form id="registerForm">
+        <input type="hidden" id="accountRole" value="Jogador">
+        <label>
+          <span id="nameLabel">Nome completo</span>
+          <input id="fullName" type="text" placeholder="Como você quer ser chamado?" required>
+        </label>
+        <div class="form-row">
+          <label>
+            Bairro ou cidade
+            <input id="registerLocation" type="text" placeholder="Ex: Jabaquara" required>
+          </label>
+          <label>
+            WhatsApp
+            <input id="phone" type="tel" placeholder="(11) 99999-9999" required>
+          </label>
+        </div>
+        <div class="form-row role-fields" id="playerFields">
+          <label>
+            Posição
+            <select id="playerPosition" required>
+              <option value="">Escolha sua posição</option>
+              <option>Goleiro</option>
+              <option>Zagueiro</option>
+              <option>Lateral</option>
+              <option>Meio-campista</option>
+              <option>Atacante</option>
+            </select>
+          </label>
+          <label>
+            Idade
+            <input id="playerAge" type="number" min="16" max="70" placeholder="Ex: 24" required>
+          </label>
+        </div>
+        <div class="role-fields" id="teamFields" hidden>
+          <label>
+            Nome do time
+            <input id="teamName" type="text" placeholder="Ex: União do Bairro FC">
+          </label>
+        </div>
+        <button class="primary-button full-button" type="submit">Criar meu cadastro</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="search-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+      <span class="section-kicker">Encontrar talento</span>
+      <h2 id="modalTitle">Buscar jogadores</h2>
+      <form id="searchForm">
+        <label>
+          Nome ou posição
+          <input id="searchInput" type="search" placeholder="Ex: atacante ou Lucas">
+        </label>
+        <label>
+          Estado
+          <select id="stateSelect">
+            <option value="Todos">Todos os estados</option>
+            <option>São Paulo</option>
+            <option>Rio de Janeiro</option>
+            <option>Minas Gerais</option>
+            <option>Paraná</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Pesquisar</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="appModal" hidden>
+    <section class="search-modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <button class="modal-close" id="closeAppModal" aria-label="Fechar">×</button>
+      <div id="appModalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
